@@ -1,0 +1,32 @@
+# Course data (fetched by scripts/get_data; not ours to redistribute)
+/data/
+/changes/
+/eval/questions_public.jsonl
+/.course/
+
+# Generated store, traces, caches
+/store/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Office lock files
+~$*

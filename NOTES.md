@@ -1,0 +1,82 @@
+# NOTES: where I left off
+
+_Last updated: 2026-12-09, at the end of work on the office laptop. The next session is on the MacBook._
+
+## 1. Resume on the MacBook (one-time setup)
+
+```bash
+xcode-select --install                 # if git is not installed yet
+brew install git uv                    # Homebrew from https://brew.sh
+git clone https://github.com/alal07/policypilot.git
+cd policypilot
+git config user.email "45166969+alal07@users.noreply.github.com"   # keep email private
+./scripts/get_data.sh                  # fetches course data (data/, changes/, eval/) — git-ignored
+```
+
+Then start Claude Code **inside the `policypilot` folder**. It reads `CLAUDE.md` automatically. Paste this as the first message:
+
+> I'm resuming PolicyPilot on a new machine. Read CLAUDE.md, NOTES.md, submission/ARCHITECTURE.md and docs/architecture/DECISIONS.md. Summarise where I left off, then continue the guided approach: ask me questions that lead me through implementing it, starting with the open questions in NOTES.md §4.
+
+**The previous conversation cannot be reopened on the Mac.** Claude Code sessions are stored on the machine where they ran. A readable copy of the whole conversation was exported, so keep it for reference (§6).
+
+## 2. Status
+
+| Area | State |
+|:--|:--|
+| Problem understanding | Done. Brief, data guide, registry, questions and change releases reviewed. |
+| Architecture and design docs | Done, as a design baseline: `submission/ARCHITECTURE.md` + `docs/architecture/*` |
+| Repo scaffold | README, `.gitignore`, `.gitattributes`, MIT `LICENSE`, `CLAUDE.md`, `scripts/get_data.*` |
+| Code | **Not started** |
+| GitHub `About` box | **To do** after the first push (gear icon next to About on the repo page) |
+| Social preview image | Later, once the README and diagram are final (Settings → General → Social preview, 1280×640) |
+
+**Suggested About text**
+
+- Description: *Agentic RAG + knowledge-graph assistant for bank dispute rules (Reg E / Reg Z): version- and date-aware answers with verified citations, deadline calculator and case-DB tools.*
+- Topics: `rag` `knowledge-graph` `llm-agents` `agentic-rag` `retrieval-augmented-generation` `regulatory-compliance` `regulation-e` `banking` `citations` `sqlite` `python` `claude`
+
+## 3. What I learned so far (from the guided Q&A)
+
+- **DOP-211 → CPS-SOP-211.** The renumbering happened on 2023-06-05. The **only** evidence is the `Replaces: DOP-211` row in CPS-SOP-211 v1's *Document Control* table. The registry does not record it.
+- **Validity intervals.** A version is in force from its effective date until the next version's effective date. Neither the registry's `status` (which describes today) nor the in-document `Status: Active` (frozen when the document was issued) tells you what applied on a past date.
+- **Three ways a document stops applying:** a successor takes over, an end date is written in the text (the MEMO-2020-04 COVID exception ran "until June 30, 2021"), or a RETIRE or DELETE event.
+- **Filenames don't give versions.** The current file has no version in its name (`CPS-SOP-211 Provisional Credit.docx` is v2). Archived copies sit in `_Versions/`, `_Archive/` and `Archive (do not use)/`.
+- **Q030 vs Q002.** The same question gets a different answer depending on the date: the 10th business day in 2019 (DOP-211 v1), the 15th during COVID (Q031), and the 7th from 2021-09-01.
+- **The registry is unreliable:** 51 blank statuses, 71 blank effective dates, 29 rows without a doc_id, 44 without a version.
+
+## 4. Open questions to work through next (guided mode)
+
+1. **LLM choice and API key.** Which model and provider? Sign in to the Anthropic API from the Mac with `ant auth login`, or set `ANTHROPIC_API_KEY` in a git-ignored `.env`. Which parts work with no LLM at all?
+2. **Retrieval unit.** Fixed windows, sections, or sentences? The design chooses sentence spans that expand to their section (ADR-004). Check that I can explain why.
+3. **Inside each format:** where do ID, version and effective date appear in a PDF policy, a wiki HTML page, an `.eml` and an `.xlsx`? Open one of each.
+4. **The renumbering rule:** hard-code DOP-2xx → CPS-SOP-2xx, or rely only on explicit `Replaces` rows? Check whether every CPS-SOP-2xx has a `Replaces` row.
+5. **Unresolved data issues** (ARCHITECTURE §17):
+   - Q085's reference answer contradicts itself ("61 days … within 60 days").
+   - Which holiday calendar governs? The case DB and the Federal Reserve calendar disagree on Friday-observed Saturday holidays and on Juneteenth 2021. Read CPS-SOP-231.
+   - The effective dates in the worked examples come from the registry. Verify them in the documents.
+
+## 5. Suggested build order
+
+1. Environment: `pyproject.toml`, `.python-version` (3.12), `uv`, and `.env.example`
+2. Format adapters + control-block extraction, with golden tests per format
+3. Metadata reconciliation, lineage and validity intervals (test the DOP-211 chain first)
+4. Store (SQLite + FTS5) and spans
+5. `business_days` + `case_db` tools (deterministic; test with Q082 and Q094–Q098)
+6. Retrieval with the temporal filter, then the router, the agent loop, the composer and the verifier
+7. Change-feed processor (CHANGE_FEED_PLAN.md)
+8. Eval harness → `submission/predictions.jsonl`, `EVAL_REPORT.md`, `changes_applied.md`
+9. Demo video (5–8 min)
+
+## 6. Office-laptop handover checklist
+
+- [ ] First commit pushed to `alal07/policypilot`, and the repo page shows the files
+- [ ] Conversation exports moved to **personal** storage. They are not for the public repo, because they contain course-data excerpts and personal details. Files in `C:\Users\lenovo\Downloads\` on the office laptop:
+  - `PolicyPilot-conversation.md` (this conversation, readable)
+  - `session-export-*.zip` (raw exports of this conversation)
+  - `PolicyPilot-sessions\` (6 earlier sessions: readable `.md` + `raw\`)
+- [ ] GitHub personal access tokens **revoked** (github.com → Settings → Developer settings). Two `.env` files hold token lines: `C:\Users\lenovo\github-claude-setup\.env` and `C:\Users\lenovo\P1-PolicyPilot_old\github-claude-setup\.env`. Delete them after revoking.
+- [ ] Windows Credential Manager: remove `GitHub - https://api.github.com/alal07` and any `git:https://github.com` entry
+- [ ] Signed out of GitHub and Claude in the browser and the apps
+- [ ] Deleted the local folders: `C:\Users\lenovo\policypilot`, `C:\Users\lenovo\P1-PolicyPilot`, `C:\Users\lenovo\P1-PolicyPilot_old`, `C:\Users\lenovo\github-claude-setup`, and `C:\Users\lenovo\.claude\projects\C--Users-lenovo-P1-PolicyPilot`
+- [ ] Any API key ever stored on the laptop revoked, with a fresh key created on the Mac
+- [ ] Before returning the laptop: checked the employer's policy on personal projects done on company devices
