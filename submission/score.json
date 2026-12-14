@@ -1,0 +1,4074 @@
+[
+ {
+  "id": "Q001",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction states the key fact from the reference: acknowledgment within 1 business day of receipt. The added detail about the separate 30-day written acknowledgment rule for credit card billing errors does not contradict it.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 3,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.75,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 3,
+   "valid": 3,
+   "doc_recall": 0.6666666666666666,
+   "dv_recall": 0.6666666666666666,
+   "precision": 0.6666666666666666,
+   "quote_f1": 1.0
+  },
+  "cost": 0.055,
+  "turns": 2,
+  "mode": "rule",
+  "leak": [
+   0,
+   4
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q002",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the 7th business day after the notice of error as the internal target and the 10-business-day regulatory limit, matching the reference. The added document details do not contradict it.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 5,
+   "n_ref": 4,
+   "valid": 5,
+   "doc_recall": 0.75,
+   "dv_recall": 0.75,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 4,
+   "valid": 3,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 1.0,
+   "quote_f1": 0.7857142857142857
+  },
+  "cost": 0.0599,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   5
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q004",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names all three required reviews: the Investigations Manager, Legal (Consumer Regulatory) and Fraud Operations. It ties them to a claim over $25,000, which is consistent with the reference's thresholds, and nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 2,
+   "n_ref": 3,
+   "valid": 2,
+   "doc_recall": 0.6666666666666666,
+   "dv_recall": 0.6666666666666666,
+   "precision": 1.0,
+   "quote_f1": 0.37268847795163584
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 3,
+   "valid": 2,
+   "doc_recall": 0.6666666666666666,
+   "dv_recall": 0.6666666666666666,
+   "precision": 1.0,
+   "quote_f1": 0.37268847795163584
+  },
+  "cost": 0.0622,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   2
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q005",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives both key facts from the reference: a random 5% sample of closed claims and 100% of claims where provisional credit was reversed. Nothing in it contradicts the reference. The added document and version details are extra and do not conflict with it.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 2,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.6764705882352942
+  },
+  "cost": 0.0813,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   4
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q007",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same verdict as the reference: the payment is an unauthorized transfer under Regulation E even though the customer was tricked into sharing the passcode. The extra document citations do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 5,
+   "n_ref": 4,
+   "valid": 5,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.8,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 4,
+   "valid": 3,
+   "doc_recall": 0.75,
+   "dv_recall": 0.75,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0665,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   5
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q008",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gets both key facts right. The payment is not treated as an unauthorized transfer, and the claim is still logged and reviewed under the Scam Reimbursement Guideline. It does not name Regulation E explicitly, but its reliance on the unauthorized-transfer policy amounts to the same thing, and nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 4,
+   "valid": 3,
+   "doc_recall": 0.75,
+   "dv_recall": 0.75,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 4,
+   "valid": 1,
+   "doc_recall": 0.25,
+   "dv_recall": 0.25,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0588,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   3
+  ],
+  "reg_ok": null,
+  "reg_exact": false
+ },
+ {
+  "id": "Q010",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the retention period as 7 years from case closure. It also states the 2-year Regulation E minimum. Both match the reference, and the extra citations do not contradict it.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.9655172413793103
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.9655172413793103
+  },
+  "cost": 0.0526,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   3
+  ],
+  "reg_ok": false,
+  "reg_exact": false
+ },
+ {
+  "id": "Q011",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same definition as the reference: Monday through Friday, excluding federal holidays observed by the Federal Reserve Banks. The extra detail it adds does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 6,
+   "n_ref": 4,
+   "valid": 6,
+   "doc_recall": 0.75,
+   "dv_recall": 0.75,
+   "precision": 0.6,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 4,
+   "valid": 4,
+   "doc_recall": 0.25,
+   "dv_recall": 0.25,
+   "precision": 0.3333333333333333,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0614,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   6
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q013",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same 60-day timing, measured from the earlier of electronic access or a requested written history being sent. It also includes the 120-day acceptance. Nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 5,
+   "n_ref": 4,
+   "valid": 5,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.8,
+   "quote_f1": 0.9945652173913043
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 4,
+   "valid": 4,
+   "doc_recall": 0.75,
+   "dv_recall": 0.75,
+   "precision": 0.75,
+   "quote_f1": 0.9927536231884058
+  },
+  "cost": 0.0783,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   5
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q014",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same 60-day window as the reference and the same trigger, counted from the first periodic statement that reflected the error. Nothing it says contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 4,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.9807692307692308
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 4,
+   "valid": 2,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 1.0,
+   "quote_f1": 0.9615384615384616
+  },
+  "cost": 0.0566,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   4
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q016",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction states the $50 limit and the 2-business-day reasoning, which matches the reference. Its extra details about the $500 tier and Mastercard Zero Liability do not contradict anything in the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 4,
+   "valid": 4,
+   "doc_recall": 0.75,
+   "dv_recall": 0.75,
+   "precision": 0.75,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 4,
+   "valid": 2,
+   "doc_recall": 0.25,
+   "dv_recall": 0.25,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0711,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   4
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q017",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives liability of up to $500 and says this is because the report missed the 2-business-day window, which matches the reference. The added detail about the $50 limit for timely notice is consistent with it.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 6,
+   "n_ref": 3,
+   "valid": 6,
+   "doc_recall": 0.6666666666666666,
+   "dv_recall": 0.6666666666666666,
+   "precision": 0.6666666666666666,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 3,
+   "valid": 3,
+   "doc_recall": 0.3333333333333333,
+   "dv_recall": 0.3333333333333333,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0949,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   6
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q019",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction matches every key fact in the reference. Harborline may require written confirmation within 10 business days. If the confirmation is required and never arrives, Harborline must still investigate. It does not have to give provisional credit. Nothing in the prediction contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.6666666666666666,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 2,
+   "valid": 2,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0733,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   3
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q020",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the reference's key facts: the customer must be told within 2 business days after the account is credited, with the amount and date. The extra detail about the 1-business-day secure-message requirement is stricter, not contradictory. The prediction explicitly rejects the outdated 3-day procedure, so it does not conflict with the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 5,
+   "n_ref": 1,
+   "valid": 5,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.2,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.25,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0829,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   5
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q022",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction includes the key fact: the letter must tell the customer they have the right to request the documents Harborline relied on in making its determination. Its additional detail about a written explanation and the governing SOPs does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 2,
+   "valid": 2,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0769,
+  "turns": 5,
+  "mode": "rule",
+  "leak": [
+   0,
+   3
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q023",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction contains every key fact in the reference: Harborline keeps honoring checks, drafts and preauthorized transfers up to the provisional credit amount, for 5 business days after notice, with no overdraft fees. Nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 2,
+   "valid": 2,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0626,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   3
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q025",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names all three bases given in the reference: foreign-initiated transfers, point-of-sale debit card transactions, and transfers within 30 days of the first deposit (new accounts). The extra detail it adds does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 5,
+   "n_ref": 4,
+   "valid": 5,
+   "doc_recall": 0.75,
+   "dv_recall": 0.75,
+   "precision": 0.75,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 4,
+   "valid": 3,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0633,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   5
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q026",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction states 20 business days instead of 10, applying to transfers within 30 days after the first deposit, which matches the reference. The extra detail does not contradict it.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 5,
+   "n_ref": 4,
+   "valid": 5,
+   "doc_recall": 0.75,
+   "dv_recall": 0.75,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 4,
+   "valid": 4,
+   "doc_recall": 0.75,
+   "dv_recall": 0.75,
+   "precision": 1.0,
+   "quote_f1": 0.8226950354609929
+  },
+  "cost": 0.0869,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   5
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q028",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "Prediction states Fraud Operations and the same three signals within 72 hours; extra detail doesn't contradict.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 2,
+   "valid": 2,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0657,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   3
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q029",
+  "qtype": "fact",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives every key fact in the reference: secure message in online/mobile banking, within 1 business day, paper mail only for customers not enrolled in digital banking, under OB-2024-11 effective July 1, 2024. Nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.6666666666666666,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 2,
+   "valid": 2,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0924,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   3
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q030",
+  "qtype": "as_of",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the 10th business day after the notice of error and cites DOP-211 v1, matching every key fact of the reference. Its extra details do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 5,
+   "n_ref": 1,
+   "valid": 5,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.25,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.1428,
+  "turns": 8,
+  "mode": "rule",
+  "leak": [
+   0,
+   5
+  ],
+  "reg_ok": null,
+  "reg_exact": false
+ },
+ {
+  "id": "Q031",
+  "qtype": "as_of",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the 15th business day under the temporary COVID exception, valid until June 30, 2021, and states the 10-business-day regulatory deadline was unchanged. Every key fact of the reference is present, and the extra detail does not contradict it.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 4,
+   "valid": 4,
+   "doc_recall": 0.75,
+   "dv_recall": 0.75,
+   "precision": 0.75,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 4,
+   "valid": 2,
+   "doc_recall": 0.25,
+   "dv_recall": 0.25,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0751,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   4
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q033",
+  "qtype": "as_of",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the reference's key fact, acknowledgment within 3 business days of receipt. It adds source and timeframe detail that does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0704,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   1
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q034",
+  "qtype": "as_of",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the reference's key fact: acknowledgment within 1 business day of receipt. The added detail about the governing document and the earlier 3-day standard does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 3,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 3,
+   "valid": 2,
+   "doc_recall": 0.3333333333333333,
+   "dv_recall": 0.3333333333333333,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0649,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   4
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q036",
+  "qtype": "as_of",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gets the main point right: no extra approval was needed, because the threshold applied only to claims over $5,000. It adds the governing document details, and nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0876,
+  "turns": 5,
+  "mode": "rule",
+  "leak": [
+   0,
+   1
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q037",
+  "qtype": "as_of",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction matches the reference verdict: customer-initiated QuickSend payments were final and could not be disputed. Its extra document details do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 4,
+   "valid": 3,
+   "doc_recall": 0.75,
+   "dv_recall": 0.75,
+   "precision": 1.0,
+   "quote_f1": 0.7948717948717948
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 4,
+   "valid": 2,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 1.0,
+   "quote_f1": 0.6923076923076923
+  },
+  "cost": 0.0543,
+  "turns": 2,
+  "mode": "rule",
+  "leak": [
+   0,
+   3
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q039",
+  "qtype": "as_of",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same verdict: Harborline was not obligated to investigate errors or provide provisional credit on FlexCard accounts before April 2019. The added detail about discretionary reviews does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0783,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   3
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q040",
+  "qtype": "as_of",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the 60-day window running from the earlier of two triggers: electronic access showing the error, or a requested written history being sent. It also includes the 120-day acceptance after posting. All of the reference's key facts are present and nothing contradicts them.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 5,
+   "n_ref": 4,
+   "valid": 5,
+   "doc_recall": 0.75,
+   "dv_recall": 0.75,
+   "precision": 0.6,
+   "quote_f1": 0.9927536231884058
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 4,
+   "valid": 3,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.6666666666666666,
+   "quote_f1": 0.9891304347826086
+  },
+  "cost": 0.0686,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   5
+  ],
+  "reg_ok": null,
+  "reg_exact": false
+ },
+ {
+  "id": "Q042",
+  "qtype": "as_of",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives a random 5% of closed claims each month plus 100% of reversals, which matches every key fact in the reference. The added detail on document versions does not contradict it.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 8,
+   "n_ref": 2,
+   "valid": 8,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.6666666666666666,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 7,
+   "n_ref": 2,
+   "valid": 7,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.1153,
+  "turns": 7,
+  "mode": "rule",
+  "leak": [
+   3,
+   8
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q043",
+  "qtype": "as_of",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the reference's key facts: delivery by mail within 3 business days. Its extra detail about the later secure-message rule does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.6666666666666666,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 2,
+   "valid": 2,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.1047,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   3
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q045",
+  "qtype": "as_of",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives Fraud Operations as the destination, which matches the reference. The extra detail does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.6666666666666666,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 2,
+   "valid": 2,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.063,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   3
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q046",
+  "qtype": "as_of",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction answers No and dates the auto-provisional credit for claims of $250 or less to January 15, 2025, which matches the reference. Its extra details do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 5,
+   "n_ref": 2,
+   "valid": 5,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.4,
+   "quote_f1": 0.7545454545454545
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.6666666666666666,
+   "quote_f1": 0.7545454545454545
+  },
+  "cost": 0.1213,
+  "turns": 6,
+  "mode": "rule",
+  "leak": [
+   2,
+   5
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q048",
+  "qtype": "as_of",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "partial",
+  "reason": "The prediction gets the main fact right: the threshold is $250, with $500 taking effect December 1, 2026. However, it names the governing documents incorrectly. It attributes $250 to CPS-SOP-211 v2 and the $500 change to Ops Bulletin OB-2026-21 v3. The reference says CPS-SOP-211 v3 is the version raising the threshold to $500. This misidentification of the governing document and version, a key fact the reference names, keeps the answer from being fully correct.",
+  "score": 0.5,
+  "cites": {
+   "n_pred": 7,
+   "n_ref": 4,
+   "valid": 7,
+   "doc_recall": 0.75,
+   "dv_recall": 0.75,
+   "precision": 0.75,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 5,
+   "n_ref": 4,
+   "valid": 5,
+   "doc_recall": 0.25,
+   "dv_recall": 0.25,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0904,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   7
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q049",
+  "qtype": "as_of",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the $500 threshold and names CPS-SOP-211 v3, effective December 1, 2026, matching both key facts in the reference. The additional details do not contradict it.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 5,
+   "n_ref": 2,
+   "valid": 5,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 2,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.7033898305084746
+  },
+  "cost": 0.0744,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   5
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q051",
+  "qtype": "conflict",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "partial",
+  "reason": "The prediction gets the main points right: the page is the outdated JA-114 v1, it was replaced in September 2021, and the correct rule is 60 days after the statement was sent. It leaves out a secondary fact from the reference, that the old page is still linked from Intake Basics.",
+  "score": 0.5,
+  "cites": {
+   "n_pred": 6,
+   "n_ref": 4,
+   "valid": 6,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.8,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 4,
+   "valid": 4,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.6666666666666666,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0998,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   1,
+   6
+  ],
+  "reg_ok": null,
+  "reg_exact": false
+ },
+ {
+  "id": "Q052",
+  "qtype": "conflict",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction says the FAQ is inaccurate, gives the 60-day rule measured from the first periodic statement reflecting the error, names FAQ-CC-02 (2018) as outdated, and cites POL-009 and CPS-SOP-209. It omits Reg Z, but that is minor, and its extra detail does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 6,
+   "n_ref": 4,
+   "valid": 6,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.6666666666666666,
+   "quote_f1": 0.9807692307692308
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 4,
+   "valid": 4,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.5,
+   "quote_f1": 0.9615384615384616
+  },
+  "cost": 0.0732,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   6
+  ],
+  "reg_ok": null,
+  "reg_exact": false
+ },
+ {
+  "id": "Q054",
+  "qtype": "conflict",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction contains every key fact in the reference: OB-2024-11 is effective July 1, 2024, notices go by secure message within 1 business day, paper mail is used only for customers not enrolled in digital banking, and CPS-SOP-230 was never updated. Nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 8,
+   "n_ref": 2,
+   "valid": 8,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.2857142857142857,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 6,
+   "n_ref": 2,
+   "valid": 6,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.2,
+   "quote_f1": 1.0
+  },
+  "cost": 0.1027,
+  "turns": 6,
+  "mode": "rule",
+  "leak": [
+   0,
+   8
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q055",
+  "qtype": "conflict",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction covers every key fact in the reference. It says the shared-drive matrix is not current and identifies it as v3. It names v4 on SharePoint, effective June 2023, as the current matrix. It cites CPS-SOP-218 and gives Fraud Operations as the routing destination. Nothing it says contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 5,
+   "n_ref": 2,
+   "valid": 5,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.4,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 2,
+   "valid": 4,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.25,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0889,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   1,
+   5
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q057",
+  "qtype": "conflict",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction covers every key fact in the reference. It says the file is not current and is a copy of legacy DOP-211 v2 from 2021. It names CPS-SOP-211 in the Disputes Ops Library as the current procedure. The extra detail it adds does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 4,
+   "valid": 4,
+   "doc_recall": 0.25,
+   "dv_recall": 0.25,
+   "precision": 0.5,
+   "quote_f1": 0.0
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 4,
+   "valid": 4,
+   "doc_recall": 0.25,
+   "dv_recall": 0.25,
+   "precision": 0.5,
+   "quote_f1": 0.0
+  },
+  "cost": 0.0844,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   4
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q058",
+  "qtype": "conflict",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same verdict (no) and the same April 1, 2019 change, after which Regulation E error resolution applies. It also covers the exception for unverified accounts, which matches the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 4,
+   "valid": 4,
+   "doc_recall": 0.25,
+   "dv_recall": 0.25,
+   "precision": 0.3333333333333333,
+   "quote_f1": 0.1951219512195122
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 4,
+   "valid": 4,
+   "doc_recall": 0.25,
+   "dv_recall": 0.25,
+   "precision": 0.3333333333333333,
+   "quote_f1": 0.1951219512195122
+  },
+  "cost": 0.1469,
+  "turns": 6,
+  "mode": "rule",
+  "leak": [
+   1,
+   4
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q060",
+  "qtype": "conflict",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction contains every key fact in the reference: the 45-day rule no longer applies in all cases since v3 (September 2021) and CPS-SOP-210. Transfers that are POS debit, foreign-initiated (not within a state) or on new accounts get 90 calendar days. New accounts get 20 business days for the initial period. Nothing it states contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 8,
+   "n_ref": 4,
+   "valid": 8,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.6666666666666666,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 4,
+   "valid": 3,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 1.0,
+   "quote_f1": 0.7833333333333333
+  },
+  "cost": 0.1025,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   8
+  ],
+  "reg_ok": null,
+  "reg_exact": false
+ },
+ {
+  "id": "Q061",
+  "qtype": "multi_hop",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names IA-2021-07, the September 1, 2021 effective date and DOP-211 v2, which covers the reference's key facts. Omitting the memo number is minor, and nothing contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 0.0,
+   "dv_recall": 0.0,
+   "precision": 0.0,
+   "quote_f1": null
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 0.0,
+   "dv_recall": 0.0,
+   "precision": 0.0,
+   "quote_f1": null
+  },
+  "cost": 0.0909,
+  "turns": 4,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q062",
+  "qtype": "multi_hop",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the owner's name, Luis Carvajal, his role, VP, Debit & EFT Investigations Manager, and the document, CPS-SOP-211, all matching the reference. Its extra version details do not contradict anything in the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.0
+  },
+  "cost": 0.0611,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q064",
+  "qtype": "multi_hop",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names LTR-03 as the template and CPS-SOP-211 as the procedure that requires it, which matches both key facts in the reference. It does not mention the Reg E citation, but that appears only as a parenthetical in the reference, and nothing in the prediction contradicts it.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.1273,
+  "turns": 8,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": false
+ },
+ {
+  "id": "Q065",
+  "qtype": "multi_hop",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "partial",
+  "reason": "The prediction correctly names OB-2024-11, its July 1, 2024 digital delivery, and CPS-SOP-230 as the out-of-date procedure. It omits the reference's key detail that CPS-SOP-230 still says notices are mailed within 3 business days.",
+  "score": 0.5,
+  "cites": {
+   "n_pred": 5,
+   "n_ref": 1,
+   "valid": 5,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.3333333333333333,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0833,
+  "turns": 3,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q067",
+  "qtype": "multi_hop",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives both key facts: Corvane Card Services as the processor and a 30-calendar-day filing deadline from claim opening. It cites the same documents as the reference (CPS-SOP-217 and CPS-SOP-234), and nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.25,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.3333333333333333,
+   "quote_f1": 1.0
+  },
+  "cost": 0.069,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q068",
+  "qtype": "multi_hop",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "partial",
+  "reason": "The prediction correctly gives the CFPB EFT FAQs (December 2021) and MEMO-2022-02, and it mentions the DOP-207 revision on March 1, 2022. It omits POL-001 v3 and the version DOP-207 v2. It also says the memo was effective immediately, which may conflict with the reference's March 1, 2022 effective date. The main facts are right, but secondary details are missing or conflicting.",
+  "score": 0.5,
+  "cites": {
+   "n_pred": 11,
+   "n_ref": 1,
+   "valid": 11,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.3333333333333333,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 11,
+   "n_ref": 1,
+   "valid": 11,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.3333333333333333,
+   "quote_f1": 1.0
+  },
+  "cost": 0.1932,
+  "turns": 10,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q070",
+  "qtype": "multi_hop",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "partial",
+  "reason": "The prediction gets the date (June 5, 2023) right. It also correctly says ClaimTrack 2.0 with automated deadline clocks went live the same day. However, it does not name the governing document the reference cites, POL-011 v2, and instead points to other sources.",
+  "score": 0.5,
+  "cites": {
+   "n_pred": 2,
+   "n_ref": 2,
+   "valid": 2,
+   "doc_recall": 0.0,
+   "dv_recall": 0.0,
+   "precision": 0.0,
+   "quote_f1": null
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 2,
+   "valid": 2,
+   "doc_recall": 0.0,
+   "dv_recall": 0.0,
+   "precision": 0.0,
+   "quote_f1": null
+  },
+  "cost": 0.0531,
+  "turns": 2,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q071",
+  "qtype": "multi_hop",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "partial",
+  "reason": "The prediction correctly names MEMO-2026-11, the November 27, 2026 date, and the reason: the expired 2020 COVID exception. It omits that the same memo also removed the unofficial shared-drive copy of DOP-211 v2. It only refers generically to 'legacy shared-drive copies' in the title.",
+  "score": 0.5,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.45454545454545453
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.45454545454545453
+  },
+  "cost": 0.0594,
+  "turns": 3,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q072",
+  "qtype": "unanswerable",
+  "refused": true,
+  "should_refuse": true,
+  "grade": "correct",
+  "reason": "refused",
+  "score": 1.0,
+  "cites": null,
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q073",
+  "qtype": "unanswerable",
+  "refused": true,
+  "should_refuse": true,
+  "grade": "correct",
+  "reason": "refused",
+  "score": 1.0,
+  "cites": null,
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q075",
+  "qtype": "unanswerable",
+  "refused": true,
+  "should_refuse": true,
+  "grade": "correct",
+  "reason": "refused",
+  "score": 1.0,
+  "cites": null,
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q076",
+  "qtype": "unanswerable",
+  "refused": true,
+  "should_refuse": true,
+  "grade": "correct",
+  "reason": "refused",
+  "score": 1.0,
+  "cites": null,
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q078",
+  "qtype": "unanswerable",
+  "refused": true,
+  "should_refuse": true,
+  "grade": "correct",
+  "reason": "refused",
+  "score": 1.0,
+  "cites": null,
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q079",
+  "qtype": "unanswerable",
+  "refused": true,
+  "should_refuse": true,
+  "grade": "correct",
+  "reason": "refused",
+  "score": 1.0,
+  "cites": null,
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q081",
+  "qtype": "unanswerable",
+  "refused": true,
+  "should_refuse": true,
+  "grade": "correct",
+  "reason": "refused",
+  "score": 1.0,
+  "cites": null,
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q082",
+  "qtype": "deadline_calc",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "key value matches",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 8,
+   "n_ref": 2,
+   "valid": 8,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.4,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.082,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   8
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q083",
+  "qtype": "deadline_calc",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "key value matches",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 2,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 2,
+   "valid": 2,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0603,
+  "turns": 2,
+  "mode": "rule",
+  "leak": [
+   0,
+   4
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q085",
+  "qtype": "deadline_calc",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "key_issue",
+  "reason": "reference contradicts itself; excluded",
+  "score": 0.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 2,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 2,
+   "valid": 2,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0752,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   4
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q086",
+  "qtype": "deadline_calc",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "key value matches",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.6666666666666666,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 2,
+   "valid": 1,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0653,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   3
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q088",
+  "qtype": "deadline_calc",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "key value matches",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 2,
+   "n_ref": 2,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 2,
+   "valid": 1,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0646,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   2
+  ],
+  "reg_ok": false,
+  "reg_exact": false
+ },
+ {
+  "id": "Q089",
+  "qtype": "deadline_calc",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "key value matches",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.6666666666666666,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 2,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0707,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   3
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q091",
+  "qtype": "deadline_calc",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "key value matches",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 2,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 2,
+   "valid": 2,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0605,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   4
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q092",
+  "qtype": "deadline_calc",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "key value matches",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 7,
+   "n_ref": 2,
+   "valid": 7,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.4,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 2,
+   "valid": 3,
+   "doc_recall": 0.5,
+   "dv_recall": 0.5,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0779,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   7
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q094",
+  "qtype": "database",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "key value matches",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 8,
+   "n_ref": 1,
+   "valid": 8,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.16666666666666666,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.3333333333333333,
+   "quote_f1": 0.75
+  },
+  "cost": 0.1006,
+  "turns": 6,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q095",
+  "qtype": "database",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "key value matches",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.25,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 0.0,
+   "dv_recall": 0.0,
+   "precision": 0.0,
+   "quote_f1": null
+  },
+  "cost": 0.0731,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q097",
+  "qtype": "database",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "key value matches",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.25,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 0.0,
+   "dv_recall": 0.0,
+   "precision": 0.0,
+   "quote_f1": null
+  },
+  "cost": 0.0764,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q098",
+  "qtype": "database",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "key value matches",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 6,
+   "n_ref": 1,
+   "valid": 6,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.25,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 0.75
+  },
+  "cost": 0.0823,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": false,
+  "reg_exact": false
+ },
+ {
+  "id": "Q100",
+  "qtype": "database",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "key value matches",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 5,
+   "n_ref": 1,
+   "valid": 5,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.3333333333333333,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 0.92
+  },
+  "cost": 0.0648,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q101",
+  "qtype": "database",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "key value matches",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.3333333333333333,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0796,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q103",
+  "qtype": "database",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "key value matches",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.3333333333333333,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.086,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": true,
+  "reg_exact": true
+ },
+ {
+  "id": "Q104",
+  "qtype": "decision_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names Catherine Doyle and gives the due date of 28 February 2019, matching both key facts in the reference. Nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0662,
+  "turns": 4,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q105",
+  "qtype": "decision_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names all three focus areas from the reference: provisional credit notices, complaint routing and retention documentation. The date and document ID it adds do not contradict anything in the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0703,
+  "turns": 3,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q107",
+  "qtype": "decision_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives both key facts from the reference: Gregory Hale as the assignee and 2021-11-23 as the due date. The extra detail about the source minutes does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.9777777777777777
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.9777777777777777
+  },
+  "cost": 0.0608,
+  "turns": 3,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q108",
+  "qtype": "decision_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names Erin Kowalski and the due date 2022-02-18, which are the reference's two key facts. Its extra details do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0468,
+  "turns": 2,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q110",
+  "qtype": "decision_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names both assignees, Erin Kowalski and Samuel Okafor, and gives the 2025-02-07 due date, matching the reference. The extra details do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0774,
+  "turns": 3,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q111",
+  "qtype": "decision_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names Erin Kowalski as the assignee and gives the due date of 2026-09-22, matching both key facts in the reference. The extra detail about the committee minutes does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0621,
+  "turns": 3,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q113",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same deadline as the reference: 3 business days after the investigation is completed. Its extra document citations do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0696,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": false
+ },
+ {
+  "id": "Q114",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names the correct queue, FRAUD-ELDER-INTAKE. It also includes the required referral type, \"Elder Financial Exploitation\". Nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.8888888888888888
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.8888888888888888
+  },
+  "cost": 0.0612,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q116",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names Sofia Lindqvist, VP, Digital Banking Product, as the owner, which matches the reference. The extra document details do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0483,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q117",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives both key facts from the reference: the CMP-CREDITCARD queue and the assigned analyst as secondary notification recipient. The document details it adds do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0689,
+  "turns": 4,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q119",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names the ClaimTrack System Administrator within Operations Support as the role that loads the holiday tables and maintains FED_HOLIDAY_CAL, which matches the reference. Its extra details do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0645,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q120",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction states the same frequency as the reference: at least twice each business day. Its extra detail about the source document does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.061,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q122",
+  "qtype": "report_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names the same owner, Luis Carvajal, VP, Debit & EFT Investigations Manager, and the same due date, 2018-07-31, for F-2. The extra details it adds do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.3013698630136986
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.3013698630136986
+  },
+  "cost": 0.1265,
+  "turns": 6,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q123",
+  "qtype": "report_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same figure, 11 of 45 sampled claims. It names the same three most common gaps: CardView screenshots, Corvane Card Services correspondence, and analyst support for clearing duplicate or repeat-claim concerns. Its extra details do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 5,
+   "n_ref": 1,
+   "valid": 5,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.6391752577319587
+  },
+  "cites_noexp": {
+   "n_pred": 5,
+   "n_ref": 1,
+   "valid": 5,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.6391752577319587
+  },
+  "cost": 0.1669,
+  "turns": 8,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q125",
+  "qtype": "report_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names the same owner, Luis Carvajal, VP, Debit & EFT Investigations Manager, and the same due date, 2022-01-31. It also gives the same scope: revising DOP-215, JA-114 and analyst guidance to require standardized documentation of the new-account determination in ClaimTrack. Nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0525,
+  "turns": 2,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q126",
+  "qtype": "report_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same owner, Luis Carvajal, VP, Debit & EFT Investigations Manager, and the same due date, 2022-11-30. The extra detail does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.24390243902439024
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.24390243902439024
+  },
+  "cost": 0.0718,
+  "turns": 4,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q128",
+  "qtype": "report_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives both key facts from the reference: Priya Raman as owner and a due date of 2026-07-31. The additional detail about finding F-2 does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.051,
+  "turns": 3,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q129",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives June 30, 2021, matching the reference. It also correctly states the 15th-business-day internal target and that the 10-business-day regulatory deadline was unchanged. The extra memo citations do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 0.0,
+   "dv_recall": 0.0,
+   "precision": 0.0,
+   "quote_f1": null
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 0.0,
+   "dv_recall": 0.0,
+   "precision": 0.0,
+   "quote_f1": null
+  },
+  "cost": 0.0685,
+  "turns": 4,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q131",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction matches every key fact in the reference: Tasha Morrow received the final sign-off on claim 24-118771, the exception goes in the ClaimTrack 2.0 notes, and CPS-SOP-219 and CPS-SOP-212 are cited in the disposition file. Its extra detail does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.7906976744186046
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.7906976744186046
+  },
+  "cost": 0.0571,
+  "turns": 3,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q132",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives both key facts, 1 business day and secure message in online/mobile banking. The extra detail it adds does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.3333333333333333,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 0.0,
+   "dv_recall": 0.0,
+   "precision": 0.0,
+   "quote_f1": null
+  },
+  "cost": 0.0672,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q134",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same window, ending end of day 2026-03-13 and starting on the email date of 9 March, which matches 'today'. It also says the exception covered only internal handling and did not change the regulatory timelines. Nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.46153846153846156
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.46153846153846156
+  },
+  "cost": 0.0649,
+  "turns": 3,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q135",
+  "qtype": "report_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names both owners, Aaron Whitlock and Gregory Hale, with their titles, and gives the correct due date of 2019-11-15. Nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0578,
+  "turns": 3,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q137",
+  "qtype": "report_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same owner, Priya Raman, SVP, Director of Disputes Operations, and the same target due date of 2024-01-31. The extra detail about the audit finding does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.7272727272727273
+  },
+  "cites_noexp": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.7272727272727273
+  },
+  "cost": 0.106,
+  "turns": 5,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q138",
+  "qtype": "report_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names Priya Raman as the action owner and gives the correct due date of 2025-09-30. Her title is slightly abbreviated (\"Director of Disputes\" rather than \"Director of Disputes Operations\"), but this does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.475
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.475
+  },
+  "cost": 0.0653,
+  "turns": 3,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q140",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names Disputes Operations as the owner. It also states that changes to customer-facing wording must go through policy governance and change management review. Both key facts match the reference, and the extra detail does not contradict it.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 0.7777777777777778
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 0.7777777777777778
+  },
+  "cost": 0.082,
+  "turns": 5,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q141",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names the same owner as the reference, Luis Carvajal, VP, Debit & EFT Investigations Manager. Its extra details about the template do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.3333333333333333,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0513,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q143",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names Ifeoma Adeyemi, VP, as owner and manager of Disputes Quality Assurance, matching the reference. The extra details it adds do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.3333333333333333,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.3333333333333333,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0672,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q144",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same verdict as the reference: no provisional credit is required when requested written confirmation is not received. It also states that the bank must still investigate. The document name and 10-day detail are extra and do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 0.0,
+   "dv_recall": 0.0,
+   "precision": 0.0,
+   "quote_f1": null
+  },
+  "cost": 0.0628,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": false
+ },
+ {
+  "id": "Q146",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the effective date of 2022-02-14 and says new QuickSend claims received on or after that date fall under the updated standard, matching the reference. Its added detail about the later DOP-203 date does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.8260869565217391
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.8260869565217391
+  },
+  "cost": 0.07,
+  "turns": 3,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q147",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names Erin Kowalski of the Policy Governance Office. It includes publishing the revised procedure index, maintaining the cross-reference list, and coordinating version control. Nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0514,
+  "turns": 2,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q149",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names Luis Carvajal, VP, Debit & EFT Investigations Manager, which matches the reference. The added bulletin details do not contradict it.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0505,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q150",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names the team lead / servicing support as the party that routes the case for fee review under CPS-SOP-232, matching the reference. The extra bulletin detail does not contradict it.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.9787234042553191
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.9787234042553191
+  },
+  "cost": 0.0555,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q152",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names the same owner, Nikhil Bose, with the same title, Director, Third-Party Risk Management. The extra detail it adds does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.052,
+  "turns": 2,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q153",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same start date as the reference, 2024-07-01. It also states the same eligibility conditions: the customer must be digitally enrolled and have a valid electronic consent record. The extra detail about the bulletin does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.3333333333333333,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0544,
+  "turns": 2,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q155",
+  "qtype": "report_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "partial",
+  "reason": "The prediction has the main fact right: 34 of 145 files. It does not name the specific causes the reference gives, inconsistent retention of secure-message dispatch evidence and outdated notice instructions. It only offers a vaguer statement that the procedure is not aligned to digital delivery practice.",
+  "score": 0.5,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.7352941176470589
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.7352941176470589
+  },
+  "cost": 0.0508,
+  "turns": 2,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q156",
+  "qtype": "report_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the key fact, 7 cases, and the sample of 25 claims, matching the reference. Its extra details do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.85
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.85
+  },
+  "cost": 0.0663,
+  "turns": 3,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q158",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names the same owner and title as the reference: Jordan Ellis, SVP, Contact Center Operations. The extra details about the document version and effective date do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0548,
+  "turns": 4,
+  "mode": "record",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q159",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same 60-day window as the reference, measured from when Harborline sent the first periodic statement reflecting the error, and requires receipt by Harborline within that time. Nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.25,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 0.0,
+   "dv_recall": 0.0,
+   "precision": 0.0,
+   "quote_f1": null
+  },
+  "cost": 0.0548,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": false
+ },
+ {
+  "id": "Q161",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the reference's 60-day deadline, measured from the first periodic statement that showed the error, and it is based on receipt by Harborline. Its extra detail does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 4,
+   "n_ref": 1,
+   "valid": 4,
+   "doc_recall": 0.0,
+   "dv_recall": 0.0,
+   "precision": 0.0,
+   "quote_f1": null
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 0.0,
+   "dv_recall": 0.0,
+   "precision": 0.0,
+   "quote_f1": null
+  },
+  "cost": 0.0633,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": false
+ },
+ {
+  "id": "Q162",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction says a late order is treated as received on the next Business Day, and that the same rule covers non-Business Days. This matches every key fact in the reference, and the extra document detail does not contradict it.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 3,
+   "n_ref": 1,
+   "valid": 3,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0642,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q164",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same search order as the reference: card number first, then account number, then name and ZIP code, then name and date of birth. Nothing in it contradicts the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 8,
+   "n_ref": 1,
+   "valid": 8,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.5405405405405406
+  },
+  "cites_noexp": {
+   "n_pred": 8,
+   "n_ref": 1,
+   "valid": 8,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 0.5405405405405406
+  },
+  "cost": 0.0577,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q165",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the reference's key action: stop and follow the escalation path in JA-130 (Escalation Contacts). It says \"stop working the clock\" rather than \"stop working the case\", but that matches the reference's instruction not to keep editing the clock. The extra detail does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 0.5,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0844,
+  "turns": 5,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q167",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction names the owner as Darnell Price, Manager, Operations Training, which matches the reference. The extra details about the work instruction's version and dates do not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0531,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q168",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the reference's order: complete the withdrawal in ClaimTrack first, then update Corvane Card Services. The extra procedural detail does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 10,
+   "n_ref": 1,
+   "valid": 10,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 10,
+   "n_ref": 1,
+   "valid": 10,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0744,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q170",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the key fact: with no correction task assigned, the case is opened in read-only mode. The added detail about confirming the review queue and the document citation does not contradict the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 2,
+   "n_ref": 1,
+   "valid": 2,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.0475,
+  "turns": 2,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ },
+ {
+  "id": "Q171",
+  "qtype": "document_detail",
+  "refused": false,
+  "should_refuse": false,
+  "grade": "correct",
+  "reason": "The prediction gives the same owner, Darnell Price, and the same title, Manager, Operations Training, as the reference. The added document details do not contradict anything in the reference.",
+  "score": 1.0,
+  "cites": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cites_noexp": {
+   "n_pred": 1,
+   "n_ref": 1,
+   "valid": 1,
+   "doc_recall": 1.0,
+   "dv_recall": 1.0,
+   "precision": 1.0,
+   "quote_f1": 1.0
+  },
+  "cost": 0.053,
+  "turns": 3,
+  "mode": "rule",
+  "leak": [
+   0,
+   0
+  ],
+  "reg_ok": null,
+  "reg_exact": true
+ }
+]
