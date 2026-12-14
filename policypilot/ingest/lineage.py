@@ -125,6 +125,7 @@ def build_versions(docs: list[dict], registry: dict[str, list[dict]], known_from
             "status_in_registry": (primary.get("registry") or {}).get("status") or None,
             "owner": primary.get("owner"),
             "supersedes": primary.get("supersedes", []),
+            "rule_effective": primary.get("rule_effective"),
             "predecessor": None,
             "successor": None,
         }

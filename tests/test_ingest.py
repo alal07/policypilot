@@ -12,7 +12,10 @@ from policypilot.paths import STORE
 
 
 def _load(name):
-    p = STORE / name
+    # the base state (python -m policypilot.changes moves the live store/ on to the latest release)
+    p = STORE / "snapshots" / "base" / name
+    if not p.exists():
+        p = STORE / name
     if not p.exists():
         pytest.skip(f"{name} missing: run python -m policypilot.ingest first")
     return [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines()]

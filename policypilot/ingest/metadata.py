@@ -271,6 +271,25 @@ def filename_src(relpath: str) -> dict:
     return out
 
 
+BODY_EFF_RX = re.compile(
+    r"\b(?:this (?:bulletin|memo|memorandum|change|update|notice|guidance) (?:is|becomes|will be|takes) effective"
+    r"(?: (?:on|as of|from))?"
+    r"|(?:corrected )?effective date (?:for|of) this (?:bulletin|memo|memorandum|change|update|notice) is)\s+(?P<rest>.{6,40})",
+    re.I)
+
+
+def body_effective(blocks: list[Block]) -> dict:
+    """'This bulletin is effective December 1, 2026.' -> when the rule the memo announces takes
+    effect. Kept apart from the document's own validity (a bulletin issued 2026-11-25 is in
+    force as a document from then, while the threshold it announces starts 2026-12-01)."""
+    for b in blocks[:120]:
+        if b.kind in ("para", "list_item"):
+            m = BODY_EFF_RX.search(b.text)
+            if m and (d := parse_date(m["rest"])):
+                return {"effective_date": d, "_text": b.text[:200]}
+    return {}
+
+
 def file_props(p: Parsed) -> dict:
     core = p.native.get("core") or {}
     pdf = p.native.get("pdf") or {}
@@ -308,6 +327,9 @@ def extract(p: Parsed, relpath: str) -> dict:
         e = p.native["email"]
         src["email"] = {"title": e.get("subject"), "issue_date": e.get("date"), "owner": e.get("from"),
                         "distribution": e.get("to"), "message_id": e.get("message-id")}
+    be = body_effective(p.blocks)
+    if be:
+        src["body_effective"] = be
     rh = revision_history(p.blocks)
     if rh:
         src["revision_hist"] = rh
@@ -319,13 +341,15 @@ def extract(p: Parsed, relpath: str) -> dict:
 
 
 # ------------------------------------------------------------------ resolution
-PRECEDENCE = {
+PRECEDENCE = {   # "change_event" = the release event that delivered the file (DATA_MODEL §4: after the document, before the registry)
     "doc_id": ["control_table", "kv_lines", "heading", "page_header", "page_footer", "about_sheet",
-               "registry", "filename"],
+               "change_event", "registry", "filename"],
     "version": ["control_table", "kv_lines", "wiki_meta", "page_header", "page_footer", "version_line",
-                "about_sheet", "registry", "filename"],
-    "title": ["control_table", "kv_lines", "heading", "about_sheet", "email", "registry", "file_props", "filename"],
-    "effective_date": ["control_table", "kv_lines", "version_line", "about_sheet", "registry", "filename"],
+                "about_sheet", "change_event", "registry", "filename"],
+    "title": ["control_table", "kv_lines", "heading", "about_sheet", "email", "change_event", "registry",
+              "file_props", "filename"],
+    "effective_date": ["control_table", "kv_lines", "version_line", "about_sheet",
+                       "change_event", "registry", "filename"],
     "issue_date": ["control_table", "kv_lines", "email", "wiki_meta"],
     "owner": ["control_table", "kv_lines", "page_footer", "about_sheet", "wiki_meta", "email", "registry", "file_props"],
     "status": ["control_table", "kv_lines"],

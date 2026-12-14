@@ -18,6 +18,8 @@ import json
 import re
 import sqlite3
 import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
 from collections import defaultdict
 from pathlib import Path
 
@@ -63,11 +65,16 @@ def main(argv=None) -> int:
     ap.add_argument("--show-misses", action="store_true")
     ap.add_argument("--with-answer", action="store_true",
                     help="query = question + reference answer: a ceiling for LLM-rewritten queries")
+    ap.add_argument("--db", default=str(DB), help="index to search (e.g. store/snapshots/base/index.sqlite)")
+    ap.add_argument("--universe", help="index whose versions decide which citations count (default: --db); "
+                    "pass the latest index to compare states on the same citation set")
     a = ap.parse_args(argv)
 
-    s = Searcher()
-    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
-    have = {r[0] for r in con.execute("SELECT version_id FROM versions")}
+    s = Searcher(a.db)
+    con = sqlite3.connect(f"file:{a.db}?mode=ro", uri=True)
+    uni = sqlite3.connect(f"file:{a.universe or a.db}?mode=ro", uri=True)
+    have = {r[0] for r in uni.execute("SELECT version_id FROM versions")}
+    in_db = {r[0] for r in con.execute("SELECT version_id FROM versions")}
     qs = [json.loads(l) for l in open(ROOT / "eval/questions_public.jsonl", encoding="utf-8")]
 
     by_type = defaultdict(lambda: {"cites": 0, "q": 0, "filter_ok": 0, **{f"c{k}": 0 for k in KS}, **{f"q{k}": 0 for k in KS}})
@@ -85,7 +92,7 @@ def main(argv=None) -> int:
             vid = f"{c['doc_id']}@v{c['version']}"
             qn = clean_quote(c["quote"])
             t["cites"] += 1
-            ok = passes_filter(con, vid, q["as_of"], a.mode)
+            ok = vid in in_db and passes_filter(con, vid, q["as_of"], a.mode)
             t["filter_ok"] += ok
             rank = next((i + 1 for i, h in enumerate(hits) if h.version_id == vid and matches(qn, norm(h.raw_text))), None)
             for k in KS:
@@ -93,7 +100,8 @@ def main(argv=None) -> int:
             if rank and (best_q is None or rank < best_q):
                 best_q = rank
             if not rank:
-                misses.append((q["id"], q["qtype"], vid, "filtered" if not ok else "not ranked", q["question"][:90], c["quote"][:90]))
+                why = "not in this state" if vid not in in_db else "filtered" if not ok else "not ranked"
+                misses.append((q["id"], q["qtype"], vid, why, q["question"][:90], c["quote"][:90]))
         for k in KS:
             t[f"q{k}"] += bool(best_q and best_q <= k)
 
@@ -101,7 +109,7 @@ def main(argv=None) -> int:
     for t in by_type.values():
         for key, v in t.items():
             tot[key] += v
-    print(f"mode={a.mode}{'  query=question+answer' if a.with_answer else ''}  questions={tot['q']}  citations={tot['cites']}")
+    print(f"db={Path(a.db).parent.name if a.db != str(DB) else 'store'}  mode={a.mode}{'  query=question+answer' if a.with_answer else ''}  questions={tot['q']}  citations={tot['cites']}")
     head = "qtype".ljust(16) + "  n_q  n_c  filt%  " + "  ".join(f"c@{k:<2}" for k in KS) + "   " + "  ".join(f"q@{k:<2}" for k in KS)
     print(head)
     for name, t in sorted(by_type.items()) + [("ALL", tot)]:

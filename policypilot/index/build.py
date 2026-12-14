@@ -49,16 +49,23 @@ CREATE VIRTUAL TABLE section_fts USING fts5(
   body, head, title, content='',
   tokenize = "unicode61 remove_diacritics 2 tokenchars '-.$,/()''%'");
 CREATE VIRTUAL TABLE span_vocab USING fts5vocab(span_fts, 'row');
+CREATE TABLE tombstones (path TEXT, was_version TEXT, deleted_at TEXT, event_id TEXT, json TEXT);
 """
 
 
+SRC = STORE
+
+
 def _jsonl(name):
-    with open(STORE / name, encoding="utf-8") as fh:
+    with open(SRC / name, encoding="utf-8") as fh:
         for line in fh:
             yield json.loads(line)
 
 
-def run() -> dict:
+def run(src=None, db=None) -> dict:
+    """Index the jsonl files in `src` (default store/) into `db` (default store/policypilot.sqlite)."""
+    global SRC, DB
+    SRC, DB = (src or STORE), (db or STORE / "policypilot.sqlite")
     t0 = time.time()
     tmp = DB.with_suffix(".tmp")
     if tmp.exists():
@@ -115,6 +122,10 @@ def run() -> dict:
             fts_rows.append((n_span, " ".join(tokens(sp["raw_text"])), " ".join(tokens(head)), " ".join(tokens(title))))
     con.executemany("INSERT INTO spans VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", span_rows)
     con.executemany("INSERT INTO span_fts (rowid, body, head, title) VALUES (?,?,?,?)", fts_rows)
+    if (SRC / "tombstones.jsonl").exists():
+        con.executemany("INSERT INTO tombstones VALUES (?,?,?,?,?)",
+                        [(t["path"], t["was_version"], t["deleted_at"], t["event_id"], json.dumps(t, ensure_ascii=False))
+                         for t in _jsonl("tombstones.jsonl")])
     con.executemany("INSERT INTO section_fts (rowid, body, head, title) VALUES (?,?,?,?)", sec_rows)
     con.execute("INSERT INTO span_fts(span_fts) VALUES('optimize')")
     con.execute("INSERT INTO section_fts(section_fts) VALUES('optimize')")
@@ -128,7 +139,15 @@ def run() -> dict:
 
 
 def main(argv=None) -> None:
-    print(json.dumps(run()))
+    import argparse
+    ap = argparse.ArgumentParser(prog="python -m policypilot.index")
+    ap.add_argument("--snapshot", help="index store/snapshots/<name> into store/snapshots/<name>/index.sqlite")
+    a = ap.parse_args(argv)
+    if a.snapshot:
+        d = STORE / "snapshots" / a.snapshot
+        print(json.dumps(run(d, d / "index.sqlite")))
+    else:
+        print(json.dumps(run()))
 
 
 if __name__ == "__main__":

@@ -110,6 +110,108 @@ def mentions(blocks: list[Block], own: str | None) -> dict[str, int]:
     return dict(c.most_common())
 
 
+def build_doc(p, rel: str, sha: str, pr, rows: list[dict], *, extra_src: dict | None = None,
+              file_id: str | None = None) -> tuple[dict, list[Block]]:
+    """One parsed file -> its documents.jsonl record (+ normalised blocks).
+    `extra_src` adds metadata sources, e.g. {"change_event": {...}} for a release file."""
+    trim_rows(pr.blocks)
+    fix_kv_headers(pr.blocks)
+    assign_paths(pr.blocks)
+    src = md.extract(pr, rel)
+    if extra_src:
+        src.update(extra_src)
+    # pick the registry row for the version the file itself states
+    native_v = next((v for _, _, v in md.candidates(src, "version", None) if v), None)
+    row = reg.pick(rows, native_v)
+    res, prov, disc = md.resolve(src, row)
+    doc_id = res.get("doc_id")
+    doc_type, tier = md.doc_type_of(doc_id)
+    system, repo_tier = repo_of(rel)
+    flags = path_flags(rel)
+    if src.get("page_header", {}).get("archive_banner"):
+        flags.append("archive_banner")
+    # status: what the document printed, and what the registry says; both display-only
+    if row and res.get("status") and row.get("status") and res["status"].lower() != row["status"].lower():
+        disc.append({"field": "status", "chosen": res["status"], "chosen_from": prov["status"],
+                     "others": {"registry": row["status"]}, "severity": "info",
+                     "note": "status is display-only; validity comes from dates"})
+    if row is None:
+        disc.append({"field": "registry", "chosen": None, "chosen_from": None, "others": {},
+                     "note": "file has no registry row"})
+    if res.get("doc_id") and not res.get("version"):
+        # e-mails carry no version anywhere (file, name, registry); the eval cites them as v1
+        res["version"], prov["version"] = 1, "default:no_version_anywhere"
+    rh = {r["version"]: r["date"] for r in src.get("revision_hist", [])}
+    if not res.get("effective_date") and res.get("version") in rh:
+        res["effective_date"], prov["effective_date"] = rh[res["version"]], "revision_hist"
+    file_id = file_id or "f" + hashlib.sha1(rel.encode("utf-8")).hexdigest()[:10]
+    ocr = pr.method.startswith("ocr")
+    doc = {
+        "file_id": file_id,
+        "path": rel,
+        "format": p.suffix.lower().lstrip("."),
+        "bytes": p.stat().st_size,
+        "sha256": sha,
+        "source_system": system,
+        "repo_tier": repo_tier,
+        "path_flags": flags,
+        "doc_id": doc_id,
+        "version": res.get("version"),
+        "title": res.get("title"),
+        "doc_type": doc_type,
+        "doc_type_label": res.get("doc_type_label"),
+        "authority_tier": tier,
+        "effective_date": res.get("effective_date"),
+        "issue_date": res.get("issue_date"),
+        "status_in_doc": res.get("status"),
+        "owner": md.parse_owner(res.get("owner")),
+        "supersedes": md.parse_refs(res.get("supersedes")),
+        "approved": res.get("approved"),
+        "related": md.parse_refs(res.get("related")) if res.get("related") else [],
+        "rule_effective": src.get("body_effective", {}).get("effective_date"),
+        "distribution": res.get("distribution"),
+        "resolved": res,
+        "provenance": prov,
+        "sources": src,
+        "registry": row,
+        "registry_rows": rows if len(rows) > 1 else None,
+        "disagreements": disc,
+        "extraction": {"method": pr.method, "ocr": ocr, "pages": pr.pages,
+                       "blocks": len(pr.blocks), "chars": sum(len(b.text) for b in pr.blocks),
+                       "warnings": pr.warnings, "page_headers": pr.page_headers,
+                       "page_footers": pr.page_footers,
+                       **({"mean_conf": pr.native.get("ocr", {}).get("mean_conf")} if ocr else {})},
+        "native": {k: v for k, v in pr.native.items() if k not in ("about",)},
+        "links": pr.links,
+        "mentions": mentions(pr.blocks, doc_id),
+        "text_sha1": text_sha1(pr.blocks),
+    }
+    return doc, pr.blocks
+
+
+
+def write_snapshot(out, docs: list[dict], block_lines, versions: list[dict]) -> int:
+    """Write documents/versions/blocks jsonl into `out`. Returns the number of blocks."""
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / "documents.jsonl", "w", encoding="utf-8") as fh:
+        for d in docs:
+            fh.write(json.dumps(d, ensure_ascii=False, default=str) + "\n")
+    with open(out / "versions.jsonl", "w", encoding="utf-8") as fh:
+        for v in versions:
+            fh.write(json.dumps(v, ensure_ascii=False, default=str) + "\n")
+    n = 0
+    with open(out / "blocks.jsonl", "w", encoding="utf-8") as fh:
+        for d, blocks in block_lines:
+            for i, b in enumerate(blocks):
+                bd = b.to_dict() if hasattr(b, "to_dict") else {k: v for k, v in b.items()
+                                                                 if k not in ("block_id", "file_id", "version_id", "is_primary", "ord")}
+                row = {"block_id": f"{d['file_id']}:{i:04d}", "file_id": d["file_id"],
+                       "version_id": d["version_id"], "is_primary": d["is_primary"], "ord": i, **bd}
+                fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+                n += 1
+    return n
+
+
 def run(use_cache: bool = True) -> dict:
     t0 = time.time()
     STORE.mkdir(exist_ok=True)
@@ -133,95 +235,14 @@ def run(use_cache: bool = True) -> dict:
     docs, block_lines = [], []
     for rel in sorted(parsed):
         p, sha, pr = parsed[rel]
-        trim_rows(pr.blocks)
-        fix_kv_headers(pr.blocks)
-        assign_paths(pr.blocks)
-        rows = registry.get(rel, [])
-        src = md.extract(pr, rel)
-        # pick the registry row for the version the file itself states
-        native_v = next((v for _, _, v in md.candidates(src, "version", None) if v), None)
-        row = reg.pick(rows, native_v)
-        res, prov, disc = md.resolve(src, row)
-        doc_id = res.get("doc_id")
-        doc_type, tier = md.doc_type_of(doc_id)
-        system, repo_tier = repo_of(rel)
-        flags = path_flags(rel)
-        if src.get("page_header", {}).get("archive_banner"):
-            flags.append("archive_banner")
-        # status: what the document printed, and what the registry says; both display-only
-        if row and res.get("status") and row.get("status") and res["status"].lower() != row["status"].lower():
-            disc.append({"field": "status", "chosen": res["status"], "chosen_from": prov["status"],
-                         "others": {"registry": row["status"]}, "severity": "info",
-                         "note": "status is display-only; validity comes from dates"})
-        if row is None:
-            disc.append({"field": "registry", "chosen": None, "chosen_from": None, "others": {},
-                         "note": "file has no registry row"})
-        if res.get("doc_id") and not res.get("version"):
-            # e-mails carry no version anywhere (file, name, registry); the eval cites them as v1
-            res["version"], prov["version"] = 1, "default:no_version_anywhere"
-        rh = {r["version"]: r["date"] for r in src.get("revision_hist", [])}
-        if not res.get("effective_date") and res.get("version") in rh:
-            res["effective_date"], prov["effective_date"] = rh[res["version"]], "revision_hist"
-        file_id = "f" + hashlib.sha1(rel.encode("utf-8")).hexdigest()[:10]
-        ocr = pr.method.startswith("ocr")
-        doc = {
-            "file_id": file_id,
-            "path": rel,
-            "format": p.suffix.lower().lstrip("."),
-            "bytes": p.stat().st_size,
-            "sha256": sha,
-            "source_system": system,
-            "repo_tier": repo_tier,
-            "path_flags": flags,
-            "doc_id": doc_id,
-            "version": res.get("version"),
-            "title": res.get("title"),
-            "doc_type": doc_type,
-            "doc_type_label": res.get("doc_type_label"),
-            "authority_tier": tier,
-            "effective_date": res.get("effective_date"),
-            "issue_date": res.get("issue_date"),
-            "status_in_doc": res.get("status"),
-            "owner": md.parse_owner(res.get("owner")),
-            "supersedes": md.parse_refs(res.get("supersedes")),
-            "approved": res.get("approved"),
-            "related": md.parse_refs(res.get("related")) if res.get("related") else [],
-            "distribution": res.get("distribution"),
-            "resolved": res,
-            "provenance": prov,
-            "sources": src,
-            "registry": row,
-            "registry_rows": rows if len(rows) > 1 else None,
-            "disagreements": disc,
-            "extraction": {"method": pr.method, "ocr": ocr, "pages": pr.pages,
-                           "blocks": len(pr.blocks), "chars": sum(len(b.text) for b in pr.blocks),
-                           "warnings": pr.warnings, "page_headers": pr.page_headers,
-                           "page_footers": pr.page_footers,
-                           **({"mean_conf": pr.native.get("ocr", {}).get("mean_conf")} if ocr else {})},
-            "native": {k: v for k, v in pr.native.items() if k not in ("about",)},
-            "links": pr.links,
-            "mentions": mentions(pr.blocks, doc_id),
-            "text_sha1": text_sha1(pr.blocks),
-        }
+        doc, blocks = build_doc(p, rel, sha, pr, registry.get(rel, []))
         docs.append(doc)
-        block_lines.append((doc, pr.blocks))
+        block_lines.append((doc, blocks))
 
     versions, notes = build_versions(docs, registry, known_from)
 
-    with open(STORE / "documents.jsonl", "w", encoding="utf-8") as fh:
-        for d in docs:
-            fh.write(json.dumps(d, ensure_ascii=False, default=str) + "\n")
-    with open(STORE / "versions.jsonl", "w", encoding="utf-8") as fh:
-        for v in versions:
-            fh.write(json.dumps(v, ensure_ascii=False, default=str) + "\n")
-    n_blocks = 0
-    with open(STORE / "blocks.jsonl", "w", encoding="utf-8") as fh:
-        for d, blocks in block_lines:
-            for i, b in enumerate(blocks):
-                row = {"block_id": f"{d['file_id']}:{i:04d}", "file_id": d["file_id"],
-                       "version_id": d["version_id"], "is_primary": d["is_primary"], "ord": i, **b.to_dict()}
-                fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-                n_blocks += 1
+    n_blocks = write_snapshot(STORE, docs, block_lines, versions)
+    write_snapshot(STORE / "snapshots" / "base", docs, block_lines, versions)
     stats = {"files": len(docs), "versions": len(versions), "blocks": n_blocks,
              "seconds": round(time.time() - t0, 1), "known_from": known_from}
     from .report import write_report

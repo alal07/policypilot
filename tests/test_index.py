@@ -50,7 +50,9 @@ def test_in_force_lineage(searcher):
 
 def test_identical_copies_not_indexed_twice(searcher):
     n = searcher.con.execute("SELECT count(*) FROM files WHERE indexed = 0").fetchone()[0]
-    assert n == 4   # three shared-drive Legacy copies + the wiki original of JA-121
+    deleted = searcher.con.execute("SELECT count(*) FROM tombstones").fetchone()[0]
+    # three shared-drive Legacy copies + the wiki original of JA-121; release 02 deletes one Legacy copy
+    assert n + deleted == 4
 
 
 def test_q001_sentence_found_with_question(searcher):

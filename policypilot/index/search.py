@@ -71,14 +71,33 @@ def build_query(text: str) -> str:
     return " OR ".join(terms)
 
 
-def temporal_sql(mode: str) -> str:
+# default knowledge: the latest. A version replaced by a correction gets known_to and drops out,
+# so corrections apply backwards in time (ARCHITECTURE §7.3)
+KNOWLEDGE_NOW = "AND v.known_to IS NULL"
+
+
+# "what did we know at <time>": versions published by then and not yet corrected by then
+KNOWLEDGE_AT = ("AND v.known_from <= :known_at AND (v.known_to IS NULL OR :known_at < v.known_to)")
+
+
+def known_at_param(known_at: str | None) -> str | None:
+    """A bare date means the end of that day (events carry full timestamps)."""
+    if known_at and len(known_at) == 10:
+        return known_at + "T23:59:59"
+    return known_at
+
+
+def temporal_sql(mode: str, known_at: str | None = None) -> str:
+    know = KNOWLEDGE_AT if known_at else KNOWLEDGE_NOW
     if mode == "rule":
         return ("AND v.valid_from <= :as_of AND (v.valid_to IS NULL OR :as_of < v.valid_to) "
-                "AND v.lifecycle_flag <> 'deleted'")
+                f"AND v.lifecycle_flag <> 'deleted' {know}")
     if mode == "known":
-        return "AND v.valid_from <= :as_of AND v.lifecycle_flag <> 'deleted'"
+        return f"AND v.valid_from <= :as_of AND v.lifecycle_flag <> 'deleted' {know}"
+    if mode == "scheduled":     # announced by as_of but not yet in force (e.g. CPS-SOP-211 v3 on 2026-11-26)
+        return f"AND v.valid_from > :as_of AND v.known_from <= :as_of || 'T23:59:59' {know}"
     if mode == "record":
-        return ""
+        return f"{KNOWLEDGE_AT}" if known_at else ""
     raise ValueError(mode)
 
 
@@ -88,7 +107,7 @@ class Searcher:
         self.con.row_factory = sqlite3.Row
 
     def _filters(self, mode, doc_types, doc_ids, version_ids, params) -> str:
-        where = [temporal_sql(mode)]
+        where = [temporal_sql(mode, params.get("known_at"))]
         for name, vals, col in (("dt", doc_types, "v.doc_type"), ("di", doc_ids, "v.doc_id"),
                                 ("vi", version_ids, "v.version_id")):
             if vals:
@@ -116,13 +135,14 @@ class Searcher:
 
     def search(self, text: str, *, as_of: str | None = None, mode: str = "rule", k: int = 20,
                doc_types: list[str] | None = None, doc_ids: list[str] | None = None,
-               version_ids: list[str] | None = None, rerank: bool = True) -> list[Hit]:
+               version_ids: list[str] | None = None, rerank: bool = True,
+               known_at: str | None = None) -> list[Hit]:
         q = build_query(text)
         if not q:
             return []
         if as_of is None and mode != "record":
             mode = "record"
-        params: dict = {"q": q, "as_of": as_of}
+        params: dict = {"q": q, "as_of": as_of, "known_at": known_at_param(known_at)}
         where = self._filters(mode, doc_types, doc_ids, version_ids, params)
         base = f"""FROM spans s JOIN versions v ON v.version_id = s.version_id
                    JOIN sections sec ON sec.section_id = s.section_id"""
@@ -174,9 +194,16 @@ class Searcher:
         r = self.con.execute("SELECT json FROM versions WHERE version_id = ?", (version_id,)).fetchone()
         return json.loads(r["json"]) if r else {}
 
+    def tombstones(self, text: str = "") -> list[dict]:
+        """Files removed by a DELETE event whose path contains `text` (case-insensitive)."""
+        rows = self.con.execute("SELECT json FROM tombstones WHERE lower(path) LIKE ?",
+                                (f"%{text.lower()}%",)).fetchall()
+        return [json.loads(r["json"]) for r in rows]
+
     def in_force(self, as_of: str, doc_key: str) -> list[dict]:
         """The version(s) of a lineage in force on a date."""
         rows = self.con.execute(
-            "SELECT json FROM versions WHERE doc_key = ? AND valid_from <= ? AND (valid_to IS NULL OR ? < valid_to)",
+            "SELECT json FROM versions WHERE doc_key = ? AND valid_from <= ? AND (valid_to IS NULL OR ? < valid_to) "
+            "AND known_to IS NULL",
             (doc_key, as_of, as_of)).fetchall()
         return [json.loads(r["json"]) for r in rows]

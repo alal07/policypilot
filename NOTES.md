@@ -14,7 +14,9 @@ git config user.email "45166969+alal07@users.noreply.github.com"   # keep email 
 uv venv --python 3.12 .venv && uv pip install -r requirements.txt
 .venv/bin/python -m policypilot.ingest  # builds store/ (first run ~5 min incl. OCR of 7 scanned PDFs)
 .venv/bin/python -m policypilot.index   # builds store/policypilot.sqlite (~15 s)
-.venv/bin/python -m pytest -q tests     # 33 tests
+.venv/bin/python -m policypilot.changes # applies releases 01-03, snapshots + index per state (~45 s)
+.venv/bin/python scripts/check_changes.py
+.venv/bin/python -m pytest -q tests     # 38 tests
 ```
 
 Then start Claude Code **inside the `policypilot` folder**. It reads `CLAUDE.md` automatically. Paste this as the first message:
@@ -32,7 +34,8 @@ Then start Claude Code **inside the `policypilot` folder**. It reads `CLAUDE.md`
 | Repo scaffold | README, `.gitignore`, `.gitattributes`, MIT `LICENSE`, `CLAUDE.md`, `scripts/get_data.*` |
 | Ingestion (build order 2–3) | **Done.** `policypilot/ingest/`: 6 format adapters, OCR for 7 scanned PDFs, metadata from 13 sources with provenance, registry reconciliation, lineage across DOP→CPS-SOP renumbering, validity intervals. Output: `store/documents.jsonl` (364), `store/versions.jsonl` (361), `store/blocks.jsonl` (47,932). 187/193 base-corpus eval quotes found verbatim. |
 | Retrieval (build order 4) | **Done.** `policypilot/index/`: 51,612 sentence spans, SQLite FTS5, date filter before ranking, small-to-big rerank. `python -m policypilot.index` then `scripts/eval_retrieval.py`. Raw question: 71% of questions have a correct citation in the top 20; with a well-phrased query 88% (so query planning by the LLM is the next lever). 33 tests |
-| Next | Needs an Anthropic API key in `.env`: router + agent loop + composer + quote verifier; business-day and case-DB tools; change-feed processor |
+| Change feed | **Done.** `policypilot/changes/`: releases 01-03 replayed on the base snapshot (UPSERT with sha256 check and archive of the replaced bytes, corrections via known_to, RETIRE, DELETE with tombstone). One snapshot + index per state in `store/snapshots/`. Generated log: `submission/changes_applied.md`. `scripts/check_changes.py`: 37/37 checks. Search gained `scheduled` mode and `known_at` |
+| Next | Business-day and case-DB tools (no key); then router + agent loop + composer + quote verifier (needs an Anthropic API key in `.env`) |
 | GitHub `About` box | **To do** after the first push (gear icon next to About on the repo page) |
 | Social preview image | Later, once the README and diagram are final (Settings → General → Social preview, 1280×640) |
 
