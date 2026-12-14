@@ -16,7 +16,8 @@ uv venv --python 3.12 .venv && uv pip install -r requirements.txt
 .venv/bin/python -m policypilot.index   # builds store/policypilot.sqlite (~15 s)
 .venv/bin/python -m policypilot.changes # applies releases 01-03, snapshots + index per state (~45 s)
 .venv/bin/python scripts/check_changes.py
-.venv/bin/python -m pytest -q tests     # 38 tests
+.venv/bin/python scripts/check_tools.py # business-day + case-DB tools vs the 15 deadline/database questions
+.venv/bin/python -m pytest -q tests     # 61 tests
 ```
 
 Then start Claude Code **inside the `policypilot` folder**. It reads `CLAUDE.md` automatically. Paste this as the first message:
@@ -35,7 +36,8 @@ Then start Claude Code **inside the `policypilot` folder**. It reads `CLAUDE.md`
 | Ingestion (build order 2–3) | **Done.** `policypilot/ingest/`: 6 format adapters, OCR for 7 scanned PDFs, metadata from 13 sources with provenance, registry reconciliation, lineage across DOP→CPS-SOP renumbering, validity intervals. Output: `store/documents.jsonl` (364), `store/versions.jsonl` (361), `store/blocks.jsonl` (47,932). 187/193 base-corpus eval quotes found verbatim. |
 | Retrieval (build order 4) | **Done.** `policypilot/index/`: 51,612 sentence spans, SQLite FTS5, date filter before ranking, small-to-big rerank. `python -m policypilot.index` then `scripts/eval_retrieval.py`. Raw question: 71% of questions have a correct citation in the top 20; with a well-phrased query 88% (so query planning by the LLM is the next lever). 33 tests |
 | Change feed | **Done.** `policypilot/changes/`: releases 01-03 replayed on the base snapshot (UPSERT with sha256 check and archive of the replaced bytes, corrections via known_to, RETIRE, DELETE with tombstone). One snapshot + index per state in `store/snapshots/`. Generated log: `submission/changes_applied.md`. `scripts/check_changes.py`: 37/37 checks. Search gained `scheduled` mode and `known_at` |
-| Next | Business-day and case-DB tools (no key); then router + agent loop + composer + quote verifier (needs an Anthropic API key in `.env`) |
+| Tools | **Done.** `policypilot/tools/business_days.py`: Fed-observed holiday calendar (CPS-SOP-231), count from the day after the trigger, 12 named Reg E / Reg Z deadlines each with the sentence to cite. `policypilot/tools/casedb.py`: read-only case DB (mode=ro + query_only + authorizer + SELECT-only + row cap), `get_case`, `check_case` (timely notice, new-account / POS periods, provisional-credit and determination timing, Fedwire classification). 14/15 public deadline/database answers match; Q085's reference answer contradicts itself (61 days called "within 60"), and our rule agrees with the DB's `timely_notice` flag on all 7,865 cases |
+| Next | Router + agent loop + composer + quote verifier (needs an Anthropic API key in `.env`) |
 | GitHub `About` box | **To do** after the first push (gear icon next to About on the repo page) |
 | Social preview image | Later, once the README and diagram are final (Settings → General → Social preview, 1280×640) |
 
