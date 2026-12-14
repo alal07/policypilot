@@ -1,6 +1,6 @@
 # NOTES: where I left off
 
-_Last updated: 2026-12-09, at the end of work on the office laptop. The next session is on the MacBook._
+_Last updated: 2026-12-14. The ingestion phase is built and tested._
 
 ## 1. Resume on the MacBook (one-time setup)
 
@@ -11,6 +11,9 @@ git clone https://github.com/alal07/policypilot.git
 cd policypilot
 git config user.email "45166969+alal07@users.noreply.github.com"   # keep email private
 ./scripts/get_data.sh                  # fetches course data (data/, changes/, eval/) — git-ignored
+uv venv --python 3.12 .venv && uv pip install -r requirements.txt
+.venv/bin/python -m policypilot.ingest  # builds store/ (first run ~5 min incl. OCR of 7 scanned PDFs)
+.venv/bin/python -m pytest -q tests     # 25 tests
 ```
 
 Then start Claude Code **inside the `policypilot` folder**. It reads `CLAUDE.md` automatically. Paste this as the first message:
@@ -26,7 +29,8 @@ Then start Claude Code **inside the `policypilot` folder**. It reads `CLAUDE.md`
 | Problem understanding | Done. Brief, data guide, registry, questions and change releases reviewed. |
 | Architecture and design docs | Done, as a design baseline: `submission/ARCHITECTURE.md` + `docs/architecture/*` |
 | Repo scaffold | README, `.gitignore`, `.gitattributes`, MIT `LICENSE`, `CLAUDE.md`, `scripts/get_data.*` |
-| Code | **Not started** |
+| Ingestion (build order 2–3) | **Done.** `policypilot/ingest/`: 6 format adapters, OCR for 7 scanned PDFs, metadata from 13 sources with provenance, registry reconciliation, lineage across DOP→CPS-SOP renumbering, validity intervals. Output: `store/documents.jsonl` (364), `store/versions.jsonl` (361), `store/blocks.jsonl` (47,932). 187/193 base-corpus eval quotes found verbatim. |
+| Next | Store (SQLite + FTS5) and sentence spans; change-feed processor; overlay end dates (MEMO-2020-04) |
 | GitHub `About` box | **To do** after the first push (gear icon next to About on the repo page) |
 | Social preview image | Later, once the README and diagram are final (Settings → General → Social preview, 1280×640) |
 
