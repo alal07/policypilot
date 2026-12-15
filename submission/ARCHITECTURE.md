@@ -1,6 +1,6 @@
 # PolicyPilot — Architecture
 
-> **Status:** design baseline, written before implementation. Sections marked **📝 fill during build** are placeholders for measured results and for the "what we tried and dropped" log that the submission requires. Everything else describes the intended design and why it was chosen.
+> **Status:** implemented. [§0 As built](#0-as-built-december-2026) describes the system that was built and every place it differs from the design; [§18](#18-what-we-tried-and-dropped) records what we tried and dropped, with measurements. Sections 1–17 are the design baseline written before implementation, kept as written.
 
 **Companion documents**
 
@@ -11,6 +11,71 @@
 | [docs/architecture/RUNTIME_FLOWS.md](../docs/architecture/RUNTIME_FLOWS.md) | Sequence diagrams: ingest, ask, deadline, database, conflict, refusal, change release |
 | [docs/architecture/CHANGE_FEED_PLAN.md](../docs/architecture/CHANGE_FEED_PLAN.md) | Event-by-event plan for the three releases, with the checks that prove each one applied |
 | [docs/architecture/EVAL_PLAN.md](../docs/architecture/EVAL_PLAN.md) | Scoring method, per-type metrics, regression gates, before/after-release protocol |
+
+---
+
+## 0. As built (December 2026)
+
+Sections 1–17 are the design written before implementation. This section records what was actually built, where it
+differs from the design, and why. Measured experiments are in [§18.2](#182-experiments-log); scores are in the
+[evaluation report](EVAL_REPORT.md).
+
+### 0.1 The system as built
+
+```mermaid
+flowchart LR
+    subgraph Build["python -m policypilot build (≈ 1 minute)"]
+        IN["ingest<br/>6 format adapters + OCR,<br/>metadata, registry, lineage,<br/>validity intervals"] --> SN[("snapshot base")]
+        SN --> CF["changes<br/>UPSERT · correction · RETIRE ·<br/>DELETE + tombstone"]
+        CF --> S1[("r1")] --> S2[("r2")] --> S3[("r3 = live")]
+        SN & S1 & S2 & S3 --> IX["index<br/>sentence spans → SQLite FTS5"]
+    end
+    subgraph Ask["python -m policypilot ask / run"]
+        Q["question + as_of"] --> RT["router<br/>1 structured call:<br/>date mode, kind"]
+        RT --> LP["agent loop · Claude Opus 5.5<br/>(≤ 14 requests)"]
+        LP <--> TL["search · read_section · document_info ·<br/>business_days · check_case · query_cases · regulation"]
+        LP --> SA["submit_answer<br/>(span ids)"] --> VF["verifier<br/>(plain code)"] --> OUT["answer + citations + reg_refs"]
+    end
+    IX -.-> TL
+```
+
+### 0.2 Module map
+
+| Module | What it does |
+|:--|:--|
+| `policypilot/ingest/` | `adapters.py` (docx, pdf + `ocr.py` for 7 scans, xlsx, pptx, eml, html/wiki), `metadata.py` (13 sources with provenance and precedence), `registry.py`, `lineage.py` (version chains, DOP-2xx → CPS-SOP-2xx), `pipeline.py` (validity intervals, snapshot writer) |
+| `policypilot/index/` | `spans.py` (sentence / list-item / table-row spans with section paths), `build.py` (SQLite FTS5, one index per corpus state), `search.py` (date filter in SQL before BM25, four modes, `known_at`, rerank) |
+| `policypilot/changes/` | `apply.py` (release events in order, checksum check, archive of replaced bytes, corrections via `known_to`, retirements, deletions with tombstones, idempotent), `report.py` (writes `changes_applied.md`) |
+| `policypilot/tools/` | `business_days.py` (Fed-observed holidays per CPS-SOP-231, 12 named deadlines each with the sentence to cite), `casedb.py` (read-only case DB: `mode=ro`, `query_only`, authorizer, SELECT-only, row cap; `check_case`), `regulation.py` (eCFR Reg E / Reg Z text by paragraph, point in time) |
+| `policypilot/agent/` | `router.py`, `tools.py` (8 strict tool schemas + dispatch), `loop.py` (Messages API tool loop), `verify.py` (citation and reg_ref checks), `llm.py` (cached client, refusal fallback, cost), `cli.py` |
+| `scripts/` | `score.py`, `report_tables.py`, `release_diff.py`, `grader_sheet.py`, `check_changes.py` (37 checks), `check_tools.py`, `eval_retrieval.py`, `get_data.*` |
+
+### 0.3 Design versus build
+
+| Component (design section) | Design | Built | Why |
+|:--|:--|:--|:--|
+| Store (§6, ADR-003) | One SQLite file `store/policypilot.db` with spans, FTS5, graph edges, rule facts, regulation versions | One SQLite file per corpus state (`store/policypilot.sqlite` for the live state, `store/snapshots/<state>/index.sqlite`): versions, files, sections, spans, FTS5, tombstones | **Changed.** A file per state makes every before/after-release run a simple `--stage` switch and keeps old states queryable |
+| Validity and time model (§7, ADR-002, ADR-012, ADR-013) | Validity intervals at ingest; bitemporal `known_from` / `known_to`; rule vs. record questions | As designed, plus two more search modes: *known by a date* and *scheduled* (announced, not yet in force), and a `known_at` parameter | **Built**, extended: questions about announced changes ("v3 takes effect Dec 1") need the scheduled view |
+| Retrieval (§9, ADR-006, ADR-007) | BM25 required, dense vectors optional; filter before rank; graph expansion | BM25 (FTS5) with filter-before-rank and a small-to-big rerank; the agent rewrites queries itself (median 3 searches) | **Vectors deferred.** See §18.2 #1 and #7: query rewriting closed most of the recall gap |
+| Knowledge graph (§10, ADR-005) | Deterministic graph (`graph/` module, `networkx`) with `overrides`, `implements`, `superseded_by`, `cites_reg` edges and graph expansion at search time | **No separate graph.** Version lineage, supersession, corrections, retirements and deleted copies are fields of each version record, exposed by the `document_info` tool; regulation links come from the `regulation` tool; the agent follows references itself | **Dropped as a separate component.** Every graph-shaped question in the public set (renumbering, which memo retired a page, what replaced a procedure) is answered from the lineage fields and two tool calls; a general graph would add a build step with no measured gain |
+| Regulations (§11) | `policypilot.regs`: regulation section versions in the store, `cites_reg` links | `tools/regulation.py`: parses the eCFR point-in-time text into paragraphs with canonical cites; used only for `reg_refs`, never cited as a source | **Changed**, added late: without it, 17 of the 29 questions with a reference cite missed it (§18.2 #4) |
+| Tools (§12, ADR-016) | Business days with an explicit holiday calendar; read-only case SQL; optional live eCFR | Business days and case DB as designed; no live eCFR (the local eCFR copy is enough) | **Built**; live API not needed |
+| Router (§13, ADR-008) | Router with deterministic paths: deadline and database questions bypass the LLM loop | One small structured LLM call sets the default date mode, question kind and likely tools; **every** question goes through the agent loop, which calls the deterministic tools | **Changed.** Deadline and database questions still need the governing sentence cited and the right version chosen; the tools guarantee the arithmetic, the loop finds the citation. All 14 scored deadline / database answers match (Q085 excluded as a label issue) |
+| Composer (§13, ADR-011) | A composer stage producing structured output from the evidence | The loop ends with a `submit_answer` tool call (answer, span IDs with optional sub-quotes, reg_refs, refused); the verifier then builds the citations from the index | **Simplified.** One stage fewer; the model never types a document ID, version or quote, so citations cannot be invented |
+| Authority ladder (§8, ADR-014) | Explicit override resolution before type rank | Authority tier (1 policy … 6 email) is a field on every search hit and in the system prompt; the model explains which source governs | **Changed.** Conflicts in the public set are explained correctly from the tiers plus version dates; no separate resolver was needed |
+| Change feed (§14, ADR-015) | One transaction per release; time-scoped RETIRE; purging DELETE | As designed: each release produces a new snapshot; RETIRE ends validity, DELETE removes spans and keeps a tombstone; corrections hide the replaced version via `known_to` | **Built.** 37/37 checks in `scripts/check_changes.py` |
+| Model settings (ADR-010) | Agent at effort `high` with streaming; router at `low`; offline `--no-llm` mode with an extractive composer | Agent at effort `medium`, no streaming (max 16k tokens per turn); router and judge at `low`; refusal fallback on; response cache keyed on the request hash. **No offline mode** | **Changed.** `medium` was accurate enough at about $0.07 per question; the cache gives free, exact re-runs, which covered the reproducibility goal of the offline mode |
+| Interfaces (§15) | CLI, optional API | CLI only: `python -m policypilot build \| ask \| run` | API not needed for the submission |
+
+### 0.4 Risks from §17, resolved
+
+| # | Risk | Outcome |
+|:--|:--|:--|
+| 1 | Q085's reference answer | No grace or roll-forward rule exists in the corpus. The calculator follows POL-001 and agrees with the case database's `timely_notice` flag on all 7,865 cases; Q085 is reported as a label disagreement |
+| 2 | Holiday calendar | CPS-SOP-231 prescribes the Federal Reserve calendar; the case database's own holiday table is not used |
+| 4 | Router misclassifies rule vs. record | The router only sets the default; the agent switches modes per search (e.g. Q071 searches in record mode) |
+| 6 | Unknown citation-matching rules | The verifier cites the chosen sentence and the same sentence in up to two other in-force versions (§18.2 #3) |
+| 7 | Paraphrases that BM25 misses | The agent rewrites queries; dense retrieval stayed off (§18.2 #1, #7) |
 
 ---
 
@@ -661,7 +726,8 @@ These are planning estimates. Actual measurements will be added during the build
 
 ## 18. What we tried and dropped
 
-> 📝 **Fill during build.** The submission asks for this section. Record each experiment as **what we tried → what we measured → why we dropped it**, with numbers from the eval harness. The design-stage rejections below are *options considered on paper*, not experiments. Keep them separate from the measured entries.
+Measured experiments are in §18.2, each as **what we tried → what we measured → outcome**, with numbers from the
+evaluation harness. §18.1 lists options rejected on paper at design time; they were not tested.
 
 ### 18.1 Rejected at design stage (not yet tested)
 
@@ -678,4 +744,13 @@ These are planning estimates. Actual measurements will be added during the build
 
 | # | Tried | Measured | Outcome |
 |:--|:--|:--|:--|
-| | | | |
+| 1 | BM25 only, raw question as the query (108 questions, rule mode) | Correct citation in the top 20 for 71% of questions (63% of citations) | Baseline |
+| 2 | Small-to-big rerank (span coverage + section coverage + BM25) | Citations in the top 20: 63% → 66%; top 50: 73%. With question + answer text as the query: 88% of questions | **Kept.** The gap to 88% showed the lever is the query, so query writing went to the agent |
+| 3 | Citing the same sentence in every other version that states it word for word | Reference versions cited 73% → 91%, precision 74% → 72%. At 4 per sentence with no length rule, Q062 picked up "Owner \| …" table rows from four unrelated procedures | **Kept with limits:** full sentences / list items of 8+ words, 2 per sentence, 8 per answer |
+| 4 | Taking `reg_refs` from the cited spans and their sections | 0 of 29 questions got the reference cite: the procedures name the regulation, rarely the paragraph | **Dropped**, replaced by the `regulation` tool: 12/29 → 26/29 |
+| 5 | `regulation` tool with "most specific paragraph" guidance | Too deep on several questions (`1005.11(c)(2)(i)` for `(c)(2)`); cites added to document-history questions: 14 of 23 exact | **Changed** to "the headed paragraph, a sub-item only when it sets its own limit; none for document or history questions": 28 of 30 exact |
+| 6 | Long answers with background and side notes (first prompt) | Q001: 7 citations and a paragraph of history; Q043 graded wrong for a side claim from a 2024 report | **Dropped:** at most three sentences, only what the documents support. Q043 correct afterwards |
+| 7 | Hybrid retrieval with embeddings (planned in ADR-006) | Not built: with the agent writing its own queries, final answers cite 91% of the reference versions and no answer failed for lack of a retrievable passage | **Deferred.** Revisit if hidden-set paraphrases show retrieval misses |
+| 8 | Deterministic deadline / database path without the LLM (ADR-008) | Tools alone matched 14 of 15 public deadline / database answers (Q085 is a label issue) but cannot pick and cite the governing sentence of the right version | **Changed:** the tools run inside the agent loop; 14 of 14 scored answers correct, with citations |
+| 9 | Running all questions in parallel during a network outage | 12 of 30 questions failed with a DNS error (`api.anthropic.com` not resolvable) | **Added** retries: failed questions re-run after 60 s and 120 s; finished API calls come from the cache |
+| 10 | Answering on every corpus state (base, r1, r2, r3) | 96% / 97% / 97% / 97%; three answers change because of a release (Q049, Q071, Q048), each correctly for its state | **Kept** as the before/after-release evaluation (`--stage`, `scripts/release_diff.py`) | |
