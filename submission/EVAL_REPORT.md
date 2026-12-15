@@ -3,7 +3,7 @@
 **Headline (public set, 117 questions, corpus after release 3):** 97% answer score (109 correct, 7 partial,
 0 wrong of 116 scored; Q085 excluded, see §7), all 7 unanswerable questions refused with no false refusals,
 100% of quotes found word for word in the cited version, 91% of the reference document versions cited.
-The submitted predictions are [`predictions.jsonl`](predictions.jsonl); mentor review graded all 117 correct.
+The submitted predictions are [`predictions.jsonl`](predictions.jsonl).
 
 | | |
 |:--|:--|

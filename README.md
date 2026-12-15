@@ -7,7 +7,7 @@ applied **on a given date**, and proves each answer with a **verbatim quote from
 
 | Result on the 117 public questions (corpus after all change releases) | |
 |:--|:--|
-| Answers | **97%** (109 correct, 7 partial, 0 wrong); mentor review: all 117 correct |
+| Answers | **97%** (109 correct, 7 partial, 0 wrong) |
 | Unanswerable questions | 7 / 7 refused, no answerable question refused |
 | Quotes found word for word in the cited version | **100%** |
 | Reference document versions cited | 91% |

@@ -130,8 +130,7 @@ its own index.)*
 python scripts/score.py --show none
 ```
 
-> "On the 117 public questions it scores 97%: 109 correct, 7 partial, none wrong, and the mentor review graded all
-> 117 correct. All 7 unanswerable questions are refused, and no answerable one is. Every quote is found word for word
+> "On the 117 public questions it scores 97%: 109 correct, 7 partial, none wrong. All 7 unanswerable questions are refused, and no answerable one is. Every quote is found word for word
 > in the cited version, and it cites 91% of the reference document versions. It costs about 7 cents and 12 seconds
 > per question."
 
