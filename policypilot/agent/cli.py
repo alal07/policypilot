@@ -4,6 +4,7 @@
     python -m policypilot.agent run                      # all public questions -> submission/predictions.jsonl
     python -m policypilot.agent run --ids Q001 Q049      # a few questions
     python -m policypilot.agent run --stage base         # against a snapshot index (base, release-01_..., ...)
+    python -m policypilot.agent run --questions hidden.jsonl --out hidden_predictions.jsonl
 
 Traces (router decision, every tool call, citation problems, tokens, cost) go to
 store/runs/<stage>/traces/<id>.json. Responses are cached in store/llm_cache, so a re-run of
@@ -15,6 +16,7 @@ import argparse
 import json
 import sys
 import time
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from ..paths import ROOT, STORE
@@ -49,6 +51,7 @@ def main(argv=None) -> None:
     a2.add_argument("--stage", default="live", help="live (latest store) or a snapshot name")
     a2.add_argument("--workers", type=int, default=4)
     a2.add_argument("--out", help="predictions file (default: submission/predictions.jsonl for the live stage)")
+    a2.add_argument("--questions", help="JSONL with id, question, as_of per line (default: eval/questions_public.jsonl)")
     a = ap.parse_args(argv)
 
     if a.cmd == "ask":
@@ -60,13 +63,17 @@ def main(argv=None) -> None:
         print(f"\n[{tr['turns']} turns, {len(tr['tool_calls'])} tool calls, ${tr['cost_usd']}, {tr['seconds']}s]")
         return
 
-    qs = [json.loads(l) for l in open(ROOT / "eval" / "questions_public.jsonl", encoding="utf-8")]
+    qfile = Path(a.questions) if a.questions else ROOT / "eval" / "questions_public.jsonl"
+    qs = [json.loads(l) for l in open(qfile, encoding="utf-8") if l.strip()]
+    for n, q in enumerate(qs, 1):          # a question set without ids or dates still runs
+        q.setdefault("id", f"H{n:03d}")
+        q["as_of"] = q.get("as_of") or "2026-11-23"
     if a.ids:
         qs = [q for q in qs if q["id"] in set(a.ids)]
     stage = a.stage or "live"
     run_dir = STORE / "runs" / stage
     (run_dir / "traces").mkdir(parents=True, exist_ok=True)
-    out = a.out or (ROOT / "submission" / "predictions.jsonl" if stage == "live" and not a.ids
+    out = a.out or (ROOT / "submission" / "predictions.jsonl" if stage == "live" and not a.ids and not a.questions
                     else run_dir / "predictions.jsonl")
     db = _db(stage)
     preds: dict[str, dict] = {}

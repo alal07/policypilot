@@ -287,7 +287,7 @@ def run(through: str | None = None, index: bool = True) -> list[dict]:
     if ARCHIVE.exists():
         shutil.rmtree(ARCHIVE)
     summary, prev_versions = [], _jsonl(SNAPSHOTS / "base" / "versions.jsonl")
-    for rel_dir in releases():
+    for rel_dir in (releases() if through != "none" else []):     # "none": base corpus only
         name = rel_dir.name
         try:
             state, log = apply_release(state, rel_dir)
@@ -314,7 +314,9 @@ def run(through: str | None = None, index: bool = True) -> list[dict]:
             d = SNAPSHOTS / s
             ib.run(d, d / "index.sqlite")
         ib.run()
-    write_report(summary, ROOT / "submission" / "changes_applied.md")
+    # a partial build (--through) must not overwrite the submitted log of all releases
+    write_report(summary, ROOT / "submission" / "changes_applied.md" if not through
+                 else STORE / "changes_applied_partial.md")
     print(json.dumps({"releases": [(s["release"], s["status"], len(s["events"])) for s in summary],
                       "seconds": round(time.time() - t0, 1)}))
     return summary
@@ -343,7 +345,7 @@ def diff_versions(before: list[dict], after: list[dict]) -> list[dict]:
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="python -m policypilot.changes")
-    ap.add_argument("--through", help="stop after this release (name prefix)")
+    ap.add_argument("--through", help="stop after this release (name prefix); 'none' = base corpus only")
     ap.add_argument("--no-index", action="store_true")
     a = ap.parse_args(argv)
     run(a.through, index=not a.no_index)
